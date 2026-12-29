@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-plum: var(--plum);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-read: 'Literata Variable', Georgia, serif;
+}
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --panel: #ffffff; --soft: #f7f1f5; --line: #e6dae2; --ink: #26101f; --mute: #705a69;
+  --plum: #43163a; --accent: #c93f16; --danger: #b3172f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #170d15; --panel: #21141e; --soft: #2b1b27; --line: #43303d; --ink: #f7eaf2; --mute: #bba4b3;
+    --plum: #34112d; --accent: #ff8a5c; --danger: #ff8596;
+  }
+}
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@layer components {
+  .btn, .btn-main, .btn-soft, .btn-line { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3.5 text-[15px] font-semibold max-md:min-h-11; }
+  .btn-main { background: var(--accent); color: #fff; }
+  .btn-soft { background: var(--soft); color: var(--ink); }
+  .btn-line { @apply border border-line; }
+  .icon-btn { @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-mute hover:bg-soft hover:text-ink max-md:size-11; }
+  .field { @apply min-h-11 w-full rounded-lg border border-line bg-panel px-3 text-base text-ink; }
+  textarea.field { @apply py-2.5; }
+  .chip { @apply inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-medium max-md:min-h-11; }
+  .chip[aria-pressed='true'], .chip[aria-selected='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+}
+@media (prefers-color-scheme: dark) { .btn-main { color: #2a0d04; } }
+
+.tile { background: color-mix(in srgb, var(--c) 20%, var(--panel)); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--panel)); }
+.tile.done { background: var(--soft); border-color: var(--line); color: var(--mute); }
+.drag-src { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.hours { background-image: linear-gradient(var(--line) 1px, transparent 1px); background-size: 100% 60px; }
+dialog { margin: auto; padding: 0; border: 0; background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: rgb(20 5 16 / .5); }
+@media (max-width: 767px) { dialog { margin: auto 0 0; width: 100%; max-width: 100%; border-radius: 16px 16px 0 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
